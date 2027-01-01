@@ -41,33 +41,26 @@
     <p class="text-sm text-amber-800/80 mt-2">Puxando a descarga e carregando o ranking...</p>
   </div>
 
-  <!-- Tela de Login / Cadastro -->
+  <!-- Tela de Login com Google -->
   <div id="loginScreen" class="hidden fixed inset-0 bg-[#faf7f2] z-40 flex items-center justify-center p-4">
     <div class="glass-card rounded-3xl p-8 w-full max-w-sm text-center animate-pop">
       <div class="text-6xl mb-3">🚽🏆</div>
       <h1 class="text-3xl font-black text-amber-950 tracking-tight">Cagadas 2027</h1>
-      <p class="text-sm text-amber-800/80 mt-1 mb-6">Entre com seu apelido para entrar no ranking oficial do ano.</p>
+      <p class="text-sm text-amber-800/80 mt-1 mb-6">Entre com sua conta Google para participar do ranking oficial do ano.</p>
 
-      <form id="loginForm" class="space-y-4 text-left">
-        <div>
-          <label for="nicknameInput" class="block text-xs font-bold uppercase tracking-wider text-amber-900 mb-1.5">Seu apelido</label>
-          <input
-            type="text"
-            id="nicknameInput"
-            placeholder="Ex: Saulo, João, Pedro..."
-            maxlength="20"
-            required
-            class="w-full px-4 py-3 rounded-xl border border-amber-200 bg-amber-50/40 focus:outline-none focus:ring-2 focus:ring-amber-700 font-semibold text-amber-950"
-          >
-        </div>
-        <button
-          type="submit"
-          class="w-full py-3.5 rounded-xl bg-amber-900 hover:bg-amber-800 active:scale-[0.98] text-amber-50 font-extrabold text-base shadow-lg shadow-amber-900/20 transition"
-        >
-          Entrar no Trono 🚀
-        </button>
-      </form>
-      <p class="text-[11px] text-amber-700/70 mt-5">Sem senha. Seu apelido fica salvo neste celular.</p>
+      <button
+        id="googleLoginBtn"
+        class="w-full py-3.5 px-4 rounded-xl bg-white hover:bg-amber-50 border-2 border-amber-200 active:scale-[0.98] text-amber-950 font-extrabold text-sm shadow-sm flex items-center justify-center gap-3 transition"
+      >
+        <svg class="w-5 h-5" viewBox="0 0 24 24">
+          <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/>
+          <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24z"/>
+          <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14z"/>
+          <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96z"/>
+        </svg>
+        <span>Entrar com Google</span>
+      </button>
+      <p class="text-[11px] text-amber-700/70 mt-5">Cada pessoa só consegue registrar e apagar na própria conta.</p>
     </div>
   </div>
 
@@ -76,18 +69,19 @@
 
     <!-- Cabeçalho -->
     <header class="sticky top-0 z-30 bg-[#faf7f2]/90 backdrop-blur-md border-b border-amber-200/70 px-4 py-3 flex items-center justify-between">
-      <div class="flex items-center gap-2.5">
-        <span class="text-2xl">🚽</span>
-        <div>
+      <div class="flex items-center gap-2.5 min-w-0">
+        <img id="userAvatar" src="" alt="" class="w-9 h-9 rounded-full border-2 border-amber-800 hidden shrink-0 object-cover">
+        <span id="userAvatarFallback" class="text-2xl">🚽</span>
+        <div class="min-w-0">
           <h1 class="text-lg font-black text-amber-950 leading-none">Cagadas 2027</h1>
-          <p class="text-xs text-amber-800/80 mt-0.5">Olá, <strong id="currentUserName" class="text-amber-950"></strong></p>
+          <p class="text-xs text-amber-800/80 mt-0.5 truncate">Olá, <strong id="currentUserName" class="text-amber-950"></strong></p>
         </div>
       </div>
-      <div class="flex items-center gap-2">
+      <div class="flex items-center gap-2 shrink-0">
         <button id="shareWhatsappBtn" title="Copiar resumo para WhatsApp" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center gap-1 transition">
           <span>📋</span> <span>Ranking</span>
         </button>
-        <button id="logoutBtn" title="Trocar usuário" class="px-2.5 py-1.5 rounded-lg border border-amber-200 bg-white hover:bg-amber-50 text-amber-900 text-xs font-semibold transition">
+        <button id="logoutBtn" title="Sair da conta" class="px-2.5 py-1.5 rounded-lg border border-amber-200 bg-white hover:bg-amber-50 text-amber-900 text-xs font-semibold transition">
           Sair
         </button>
       </div>
@@ -219,6 +213,13 @@
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import {
+      getAuth,
+      GoogleAuthProvider,
+      signInWithPopup,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import {
       getFirestore,
       collection,
       addDoc,
@@ -241,21 +242,24 @@
     };
 
     const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const provider = new GoogleAuthProvider();
     const db = getFirestore(app);
     const logsRef = collection(db, "cagadas_2027");
 
-    // Estado do App
-    let currentUser = localStorage.getItem("cagadas2027_user") || "";
+    let currentUser = null;
     let selectedLocation = "Casa";
     let allLogs = [];
+    let unsubscribeLogs = null;
 
     // Elementos
     const loadingScreen = document.getElementById("loadingScreen");
     const loginScreen = document.getElementById("loginScreen");
     const appContainer = document.getElementById("appContainer");
-    const loginForm = document.getElementById("loginForm");
-    const nicknameInput = document.getElementById("nicknameInput");
+    const googleLoginBtn = document.getElementById("googleLoginBtn");
     const currentUserName = document.getElementById("currentUserName");
+    const userAvatar = document.getElementById("userAvatar");
+    const userAvatarFallback = document.getElementById("userAvatarFallback");
     const logoutBtn = document.getElementById("logoutBtn");
     const logPoopBtn = document.getElementById("logPoopBtn");
     const noteInput = document.getElementById("noteInput");
@@ -281,7 +285,6 @@
     const filterLocation = document.getElementById("filterLocation");
     const toast = document.getElementById("toast");
 
-    // Relógio ao vivo
     function updateClock() {
       const now = new Date();
       liveClock.textContent = now.toLocaleString("pt-BR", {
@@ -294,7 +297,6 @@
     updateClock();
     setInterval(updateClock, 15000);
 
-    // Toast
     let toastTimer;
     function showToast(msg) {
       toast.textContent = msg;
@@ -303,7 +305,6 @@
       toastTimer = setTimeout(() => toast.classList.add("hidden"), 2600);
     }
 
-    // Ícone do local
     function getLocEmoji(loc) {
       const map = {
         "Casa": "🏠",
@@ -314,47 +315,65 @@
       return map[loc] || "📍";
     }
 
-    // Escapar HTML
     function escapeHtml(text) {
       const div = document.createElement("div");
       div.textContent = text || "";
       return div.innerHTML;
     }
 
-    // Mostrar tela correta
-    function checkAuth() {
+    // Login com Google
+    googleLoginBtn.addEventListener("click", async () => {
+      try {
+        await signInWithPopup(auth, provider);
+      } catch (err) {
+        console.error("Erro no login:", err);
+        showToast("Erro ao entrar com Google. Confira o Authentication no Firebase!");
+      }
+    });
+
+    // Logout
+    logoutBtn.addEventListener("click", async () => {
+      await signOut(auth);
+    });
+
+    // Monitorar autenticação
+    onAuthStateChanged(auth, (user) => {
       loadingScreen.classList.add("hidden");
-      if (currentUser) {
-        currentUserName.textContent = currentUser;
+      currentUser = user;
+
+      if (unsubscribeLogs) {
+        unsubscribeLogs();
+        unsubscribeLogs = null;
+      }
+
+      if (user) {
+        const displayName = user.displayName ? user.displayName.split(" ")[0] : "Amigo";
+        currentUserName.textContent = displayName;
+        if (user.photoURL) {
+          userAvatar.src = user.photoURL;
+          userAvatar.classList.remove("hidden");
+          userAvatarFallback.classList.add("hidden");
+        } else {
+          userAvatar.classList.add("hidden");
+          userAvatarFallback.classList.remove("hidden");
+        }
         loginScreen.classList.add("hidden");
         appContainer.classList.remove("hidden");
         appContainer.classList.add("flex");
+
+        const q = query(logsRef, orderBy("clientTs", "desc"));
+        unsubscribeLogs = onSnapshot(q, (snapshot) => {
+          allLogs = snapshot.docs.map((d) => ({ id: d.id, ...d.data() }));
+          renderAll();
+        }, (error) => {
+          console.error("Erro no Firestore:", error);
+          showToast("Erro ao carregar ranking. Confira as regras do Firestore!");
+        });
       } else {
         appContainer.classList.add("hidden");
         appContainer.classList.remove("flex");
         loginScreen.classList.remove("hidden");
-        nicknameInput.focus();
       }
-    }
-
-    // Login
-    loginForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const nick = nicknameInput.value.trim();
-      if (!nick) return;
-      currentUser = nick;
-      localStorage.setItem("cagadas2027_user", currentUser);
-      checkAuth();
-      renderAll();
-      showToast(`Bem-vindo ao trono, ${currentUser}!`);
-    });
-
-    // Logout
-    logoutBtn.addEventListener("click", () => {
-      localStorage.removeItem("cagadas2027_user");
-      currentUser = "";
-      nicknameInput.value = "";
-      checkAuth();
     });
 
     // Botões de local
@@ -388,13 +407,16 @@
       const now = new Date();
       const dateStr = now.toLocaleDateString("pt-BR");
       const timeStr = now.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+      const userName = currentUser.displayName || "Anônimo";
 
       logPoopBtn.disabled = true;
       logPoopBtn.innerHTML = "<span>⏳</span> <span>Registrando...</span>";
 
       try {
         await addDoc(logsRef, {
-          user: currentUser,
+          uid: currentUser.uid,
+          user: userName,
+          photoURL: currentUser.photoURL || "",
           location: locationFinal,
           category: selectedLocation,
           note: noteInput.value.trim(),
@@ -434,7 +456,6 @@
       rankingPanel.classList.add("hidden");
     });
 
-    // Filtros
     filterUser.addEventListener("change", renderFeed);
     filterLocation.addEventListener("change", renderFeed);
 
@@ -461,39 +482,43 @@
       });
     });
 
-    // Calcular Ranking
+    // Calcular Ranking agrupado por UID (para não duplicar nome)
     function computeRanking() {
       const map = {};
       allLogs.forEach((log) => {
-        const u = log.user || "Anônimo";
-        if (!map[u]) {
-          map[u] = { user: u, count: 0, locs: {} };
+        const key = log.uid || log.user || "Anônimo";
+        if (!map[key]) {
+          map[key] = {
+            uid: log.uid || "",
+            user: log.user || "Anônimo",
+            photoURL: log.photoURL || "",
+            count: 0,
+            locs: {}
+          };
         }
-        map[u].count += 1;
+        map[key].count += 1;
         const loc = log.location || "Casa";
-        map[u].locs[loc] = (map[u].locs[loc] || 0) + 1;
+        map[key].locs[loc] = (map[key].locs[loc] || 0) + 1;
       });
 
       return Object.values(map)
         .map((u) => {
           const topLoc = Object.entries(u.locs).sort((a, b) => b[1] - a[1])[0]?.[0] || "Casa";
-          return { user: u.user, count: u.count, topLocation: topLoc };
+          return { ...u, topLocation: topLoc };
         })
         .sort((a, b) => b.count - a.count || a.user.localeCompare(b.user));
     }
 
-    // Atualizar UI
     function renderAll() {
       const ranking = computeRanking();
       statTotal.textContent = allLogs.length;
-      const myCount = allLogs.filter((l) => l.user === currentUser).length;
+      const myCount = currentUser ? allLogs.filter((l) => l.uid === currentUser.uid).length : 0;
       statMine.textContent = myCount;
       statUsers.textContent = ranking.length;
 
-      // Atualizar filtro de usuários
       const prevUserFilter = filterUser.value;
       filterUser.innerHTML = `<option value="all">Todos os amigos</option>` +
-        ranking.map((r) => `<option value="${escapeHtml(r.user)}">${escapeHtml(r.user)}</option>`).join("");
+        ranking.map((r) => `<option value="${escapeHtml(r.uid || r.user)}">${escapeHtml(r.user)}</option>`).join("");
       if ([...filterUser.options].some((o) => o.value === prevUserFilter)) {
         filterUser.value = prevUserFilter;
       }
@@ -511,7 +536,6 @@
       }
       rankingEmpty.classList.add("hidden");
 
-      // Pódio Top 3
       const order = [ranking[1], ranking[0], ranking[2]];
       const heights = ["h-24", "h-32", "h-20"];
       const medals = ["🥈", "🥇", "🥉"];
@@ -519,9 +543,11 @@
 
       podiumContainer.innerHTML = order.map((item, i) => {
         if (!item) return `<div></div>`;
+        const firstName = item.user.split(" ")[0];
         return `
           <div class="flex flex-col items-center justify-end">
-            <div class="text-xs font-extrabold text-amber-950 truncate max-w-full px-1 mb-1">${escapeHtml(item.user)}</div>
+            ${item.photoURL ? `<img src="${escapeHtml(item.photoURL)}" class="w-8 h-8 rounded-full border-2 border-amber-800 mb-1 object-cover">` : ""}
+            <div class="text-xs font-extrabold text-amber-950 truncate max-w-full px-1 mb-1">${escapeHtml(firstName)}</div>
             <div class="w-full ${heights[i]} ${bgColors[i]} rounded-t-2xl flex flex-col items-center justify-center shadow-sm px-1">
               <div class="text-2xl">${medals[i]}</div>
               <div class="text-lg font-black leading-none mt-0.5">${item.count}</div>
@@ -530,15 +556,15 @@
         `;
       }).join("");
 
-      // Lista completa
       rankingList.innerHTML = ranking.map((item, idx) => {
-        const isMe = item.user === currentUser;
+        const isMe = currentUser && item.uid === currentUser.uid;
         return `
           <div class="glass-card rounded-2xl p-3.5 flex items-center justify-between ${isMe ? "ring-2 ring-amber-700 bg-amber-50/70" : ""}">
             <div class="flex items-center gap-3 min-w-0">
               <div class="w-8 h-8 rounded-full bg-amber-100 text-amber-900 font-black text-sm flex items-center justify-center shrink-0">
                 ${idx + 1}º
               </div>
+              ${item.photoURL ? `<img src="${escapeHtml(item.photoURL)}" class="w-9 h-9 rounded-full object-cover shrink-0 border border-amber-200">` : ""}
               <div class="min-w-0">
                 <div class="font-extrabold text-amber-950 truncate">
                   ${escapeHtml(item.user)} ${isMe ? '<span class="text-[10px] bg-amber-800 text-white px-1.5 py-0.5 rounded ml-1">Você</span>' : ""}
@@ -562,7 +588,8 @@
       const lFilter = filterLocation.value;
 
       const filtered = allLogs.filter((log) => {
-        const matchUser = uFilter === "all" || log.user === uFilter;
+        const logKey = log.uid || log.user;
+        const matchUser = uFilter === "all" || logKey === uFilter;
         const matchLoc = lFilter === "all" || log.category === lFilter || log.location === lFilter;
         return matchUser && matchLoc;
       });
@@ -575,7 +602,7 @@
       feedEmpty.classList.add("hidden");
 
       feedList.innerHTML = filtered.map((log) => {
-        const isMe = log.user === currentUser;
+        const isMe = currentUser && log.uid === currentUser.uid;
         return `
           <div class="glass-card rounded-2xl p-3.5 flex items-start justify-between gap-2">
             <div class="flex items-start gap-3 min-w-0">
@@ -616,18 +643,6 @@
         });
       });
     }
-
-    // Escutar mudanças em tempo real no Firestore
-    const q = query(logsRef, orderBy("clientTs", "desc"));
-    onSnapshot(q, (snapshot) => {
-      allLogs = snapshot.docs.map((d) => ({ id: d.id, ...d.data() }));
-      checkAuth();
-      renderAll();
-    }, (error) => {
-      console.error("Erro no Firestore:", error);
-      checkAuth();
-      showToast("Erro ao conectar ao banco. Ative o Firestore em modo de teste!");
-    });
   </script>
 </body>
 </html>
